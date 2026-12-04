@@ -21,7 +21,7 @@ export function SectionHeading({
     >
       <p className="eyebrow">{eyebrow}</p>
       <h2
-        className={`font-editorial mt-4 text-4xl leading-[1.08] font-medium tracking-[-0.025em] sm:text-5xl ${
+        className={`font-editorial mt-4 text-[clamp(2rem,5vw,3rem)] leading-[1.1] font-medium tracking-[-0.025em] ${
           inverted ? "text-ivory" : "text-navy"
         }`}
       >

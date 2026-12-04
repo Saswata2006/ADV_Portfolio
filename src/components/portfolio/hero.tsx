@@ -1,5 +1,4 @@
-import { ArrowDownRight, UserRound } from "lucide-react";
-
+import { ArrowDownRight } from "lucide-react";
 import { Reveal } from "@/components/portfolio/reveal";
 import { profile } from "@/config/profile";
 
@@ -10,89 +9,77 @@ export function Hero() {
       className="bg-navy text-ivory relative isolate overflow-hidden"
     >
       <div
-        className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="border-gold/10 absolute top-0 right-[8%] h-full w-px border-r" />
-        <div className="border-gold/10 absolute bottom-[15%] left-0 h-px w-full border-b" />
-        <div className="bg-gold/5 absolute -top-32 -right-32 size-[32rem] rounded-full blur-3xl" />
+        <div className="border-gold/12 absolute inset-y-0 left-[7%] border-l" />
+        <div className="border-gold/12 absolute inset-y-0 right-[7%] border-r" />
+        <div className="border-gold/8 absolute top-[17%] right-0 left-0 border-t" />
+        <div className="border-gold/8 absolute right-0 bottom-[12%] left-0 border-b" />
       </div>
-
-      <div className="page-shell grid min-h-[calc(100svh-4.75rem)] items-center gap-14 py-16 lg:grid-cols-[1.08fr_0.72fr] lg:py-20">
-        <Reveal className="max-w-3xl">
-          <div className="border-gold/30 mb-8 inline-flex items-center gap-3 border-l pl-4">
-            <span className="eyebrow">Portfolio prototype</span>
-            <span className="bg-gold/70 size-1 rounded-full" />
-            <span className="text-ivory/45 text-[0.65rem] tracking-[0.12em] uppercase">
-              Unverified
-            </span>
-          </div>
-          <p className="text-ivory/60 mb-5 text-sm tracking-[0.18em] uppercase">
-            {profile.designation}
+      <div className="page-shell grid min-h-[min(48rem,calc(100svh-4.75rem))] items-center gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)] lg:gap-16 lg:py-24">
+        <Reveal className="min-w-0">
+          <p className="text-gold flex items-center gap-4 text-[0.65rem] font-semibold tracking-[0.24em] uppercase">
+            <span className="bg-gold h-px w-10" aria-hidden="true" />{" "}
+            Professional profile
           </p>
-          <h1 className="font-editorial text-[clamp(3.6rem,8vw,7.6rem)] leading-[0.86] font-medium tracking-[-0.045em]">
-            {profile.name}
+          <p className="text-ivory/70 mt-12 text-xs font-semibold tracking-[0.25em] uppercase sm:mt-16">
+            {profile.identity.designation}
+          </p>
+          <h1 className="font-editorial mt-4 max-w-[10ch] text-[clamp(4.3rem,10vw,9rem)] leading-[0.78] font-normal tracking-[-0.045em] [text-wrap:balance]">
+            {profile.identity.name}
           </h1>
-          <p className="text-gold mt-5 text-xs font-semibold tracking-[0.2em] uppercase">
-            Placeholder professional name
-          </p>
-          <p className="text-ivory/67 mt-9 max-w-2xl text-lg leading-8 sm:text-xl">
-            {profile.heroStatement}
-          </p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+          <div className="border-gold/30 mt-10 flex flex-col gap-6 border-t pt-6 sm:mt-14 sm:flex-row sm:items-end sm:justify-between">
+            <p className="text-ivory/75 max-w-[21rem] text-sm leading-6 tracking-[0.015em] sm:text-base">
+              {profile.identity.location}
+            </p>
             <a
               href="#about"
-              className="bg-gold text-navy inline-flex h-13 items-center justify-center gap-3 px-6 text-[0.7rem] font-semibold tracking-[0.16em] uppercase transition-colors hover:bg-[#d2b681]"
+              className="text-gold hover:text-ivory inline-flex min-h-11 items-center gap-3 self-start text-[0.68rem] font-semibold tracking-[0.18em] uppercase transition-colors"
             >
-              View profile
+              View profile{" "}
               <ArrowDownRight className="size-4" aria-hidden="true" />
-            </a>
-            <a
-              href="#contact"
-              className="border-ivory/25 hover:border-gold hover:text-gold inline-flex h-13 items-center justify-center border px-6 text-[0.7rem] font-semibold tracking-[0.16em] uppercase transition-colors"
-            >
-              Professional contact
             </a>
           </div>
         </Reveal>
-
         <Reveal
-          delay={0.14}
-          className="mx-auto w-full max-w-[25rem] lg:ml-auto"
+          delay={0.12}
+          className="mx-auto w-full max-w-[17rem] min-w-0 sm:max-w-[22rem] lg:ml-auto lg:max-w-[25rem]"
         >
-          <div className="relative">
+          <div className="relative p-3 sm:p-5">
             <div
-              className="border-gold/30 absolute -top-4 -right-4 size-24 border-t border-r"
               aria-hidden="true"
+              className="border-gold/50 absolute top-0 right-0 h-22 w-22 border-t border-r"
             />
             <div
-              className="border-gold/30 absolute -bottom-4 -left-4 size-24 border-b border-l"
               aria-hidden="true"
+              className="border-gold/50 absolute bottom-0 left-0 h-22 w-22 border-b border-l"
             />
-            <div className="border-gold/20 bg-ivory/[0.035] relative aspect-[4/5] border p-5">
-              <div className="border-ivory/10 grid h-full place-items-center border bg-[#111d30]">
-                <div className="text-center">
-                  <div className="border-gold/30 text-gold/70 mx-auto grid size-28 place-items-center rounded-full border">
-                    <UserRound
-                      className="size-12"
-                      strokeWidth={1}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="font-editorial text-ivory/80 mt-6 text-2xl">
-                    Portrait
-                  </p>
-                  <p className="text-ivory/35 mt-2 text-[0.65rem] tracking-[0.18em] uppercase">
-                    Placeholder image
-                  </p>
-                </div>
-              </div>
-              <div className="bg-gold text-navy absolute right-0 bottom-0 px-5 py-3 text-[0.62rem] font-semibold tracking-[0.14em] uppercase">
-                Photo pending
+            <div className="border-gold/25 bg-navy-soft relative aspect-[4/5] border">
+              <div
+                aria-hidden="true"
+                className="border-ivory/8 absolute inset-4 border sm:inset-6"
+              />
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+                <span
+                  aria-hidden="true"
+                  className="font-editorial text-gold/35 text-[clamp(5rem,13vw,9rem)] leading-none tracking-[-0.12em]"
+                >
+                  PP
+                </span>
+                <span className="border-gold/45 text-ivory/70 mt-6 border-t pt-4 text-[0.6rem] font-semibold tracking-[0.2em] uppercase">
+                  Portrait pending
+                </span>
               </div>
             </div>
           </div>
         </Reveal>
+      </div>
+      <div className="border-gold/15 text-ivory/50 border-t">
+        <div className="page-shell flex min-h-12 items-center justify-between gap-4 text-[0.59rem] font-medium tracking-[0.18em] uppercase">
+          <span>Khatra · Bankura</span>
+          <span>Advocate</span>
+        </div>
       </div>
     </section>
   );

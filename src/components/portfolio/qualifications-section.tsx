@@ -1,48 +1,82 @@
-import { Award, GraduationCap, ShieldCheck } from "lucide-react";
-
 import { Reveal } from "@/components/portfolio/reveal";
 import { SectionHeading } from "@/components/portfolio/section-heading";
 import { profile } from "@/config/profile";
 
-const icons = [GraduationCap, ShieldCheck, Award];
+const rows = [
+  { label: "Degree", value: profile.academic.degree },
+  {
+    label: "Period",
+    value: `${profile.academic.period} · ${profile.academic.duration}`,
+  },
+  { label: "College", value: profile.academic.college },
+  { label: "University", value: profile.academic.university },
+];
+const credentials = [
+  { label: "State Bar Council", value: profile.enrolment.council },
+  { label: "Enrolment number", value: profile.enrolment.number },
+  { label: "Date of enrolment", value: profile.enrolment.date },
+  { label: "Bar Association", value: profile.membership.association },
+  { label: "Primary court", value: profile.membership.primaryCourt },
+];
 
 export function QualificationsSection() {
   return (
-    <section id="qualifications" className="bg-navy text-ivory py-24 sm:py-32">
-      <div className="page-shell grid gap-14 lg:grid-cols-[0.7fr_1fr] lg:gap-24">
+    <section id="qualifications" className="section-space bg-navy text-ivory">
+      <div className="page-shell">
         <Reveal>
           <SectionHeading
-            eyebrow="Professional qualifications"
-            title="Credentials will be added only after verification."
-            description="This section intentionally makes no claims about education, enrolment, memberships, experience, or professional standing."
+            eyebrow="03 / Education & credentials"
+            title="The professional record."
             inverted
           />
         </Reveal>
-
-        <div className="border-gold/20 border-t">
-          {profile.qualifications.map((item, index) => {
-            const Icon = icons[index];
-
-            return (
-              <Reveal key={item.label} delay={index * 0.06}>
-                <div className="border-gold/20 grid gap-5 border-b py-8 sm:grid-cols-[3rem_0.55fr_1fr] sm:items-center">
-                  <span className="border-gold/40 text-gold grid size-11 place-items-center border">
-                    <Icon
-                      className="size-5"
-                      strokeWidth={1.4}
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <h3 className="font-editorial text-ivory text-xl">
-                    {item.label}
-                  </h3>
-                  <p className="text-ivory/50 text-sm leading-6">
-                    {item.value}
-                  </p>
+        <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <div className="border-gold/45 flex items-baseline justify-between gap-4 border-t pt-5">
+              <h3 className="font-editorial text-3xl">
+                Academic qualification
+              </h3>
+              <span className="text-gold text-xs tracking-widest">01</span>
+            </div>
+            <dl className="mt-6">
+              {rows.map(({ label, value }) => (
+                <div
+                  key={label}
+                  className="border-ivory/15 grid gap-2 border-b py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5"
+                >
+                  <dt className="text-ivory/60 text-[0.68rem] font-semibold tracking-[0.12em] uppercase">
+                    {label}
+                  </dt>
+                  <dd className="text-ivory/90 min-w-0 text-sm leading-6 [overflow-wrap:anywhere]">
+                    {value}
+                  </dd>
                 </div>
-              </Reveal>
-            );
-          })}
+              ))}
+            </dl>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="border-gold/45 flex items-baseline justify-between gap-4 border-t pt-5">
+              <h3 className="font-editorial text-3xl">
+                Enrolment & membership
+              </h3>
+              <span className="text-gold text-xs tracking-widest">02</span>
+            </div>
+            <dl className="mt-6">
+              {credentials.map(({ label, value }) => (
+                <div
+                  key={label}
+                  className="border-ivory/15 grid gap-2 border-b py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5"
+                >
+                  <dt className="text-ivory/60 text-[0.68rem] font-semibold tracking-[0.12em] uppercase">
+                    {label}
+                  </dt>
+                  <dd className="text-ivory/90 min-w-0 text-sm leading-6 [overflow-wrap:anywhere]">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </div>
     </section>

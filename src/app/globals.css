@@ -11,6 +11,8 @@
   --font-mono: var(--font-code);
   --font-heading: var(--font-editorial);
   --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-stone: var(--stone);
   --color-gold: var(--gold);
   --color-ivory: var(--ivory);
   --color-charcoal: var(--charcoal);
@@ -56,12 +58,14 @@
   --font-body: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --font-editorial:
-    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia,
-    serif;
-  --navy: #0b1628;
-  --gold: #c5a46d;
-  --ivory: #f7f5ef;
-  --charcoal: #242424;
+    "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Palatino, Georgia, serif;
+  --navy: #091321;
+  --navy-soft: #132235;
+  --stone: #e8e3da;
+  --gold: #b99b65;
+  --ivory: #f8f6f0;
+  --charcoal: #252525;
   --background: var(--ivory);
   --foreground: var(--charcoal);
   --card: #fdfcf8;
@@ -70,9 +74,9 @@
   --popover-foreground: var(--charcoal);
   --primary: var(--navy);
   --primary-foreground: var(--ivory);
-  --secondary: #ebe7dd;
+  --secondary: var(--stone);
   --secondary-foreground: var(--navy);
-  --muted: #efede6;
+  --muted: #efede7;
   --muted-foreground: #68645d;
   --accent: #efe5d2;
   --accent-foreground: var(--navy);
@@ -85,7 +89,11 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.375rem;
+  --radius: 0.125rem;
+  --content-width: 82rem;
+  --section-space: clamp(4.5rem, 8vw, 8.5rem);
+  --rule: rgba(9, 19, 33, 0.16);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -136,9 +144,11 @@
   }
   body {
     @apply bg-background text-foreground selection:bg-gold/35;
+    min-width: 320px;
   }
   html {
     @apply scroll-smooth font-sans;
+    text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
   }
   a,
@@ -153,11 +163,21 @@
   }
 
   .page-shell {
-    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full px-5 sm:px-8 lg:px-12;
+    max-width: var(--content-width);
+  }
+
+  .section-space {
+    padding-block: var(--section-space);
+  }
+
+  .editorial-rule {
+    height: 1px;
+    background: var(--rule);
   }
 
   .eyebrow {
-    @apply text-gold text-[0.68rem] font-semibold tracking-[0.22em] uppercase;
+    @apply text-gold text-[0.68rem] font-semibold tracking-[0.2em] uppercase;
   }
 }
 
