@@ -1,4 +1,5 @@
 import { ArrowDownRight } from "lucide-react";
+import Image from "next/image";
 import { Reveal } from "@/components/portfolio/reveal";
 import { profile } from "@/config/profile";
 
@@ -44,35 +45,29 @@ export function Hero() {
         </Reveal>
         <Reveal
           delay={0.12}
-          className="mx-auto w-full max-w-[17rem] min-w-0 sm:max-w-[22rem] lg:ml-auto lg:max-w-[25rem]"
+          className="mx-auto w-full max-w-[17rem] min-w-0 sm:max-w-[22rem] lg:ml-auto lg:max-w-[26rem]"
         >
-          <div className="relative p-3 sm:p-5">
+          <figure className="relative p-2.5 sm:p-4">
             <div
               aria-hidden="true"
-              className="border-gold/50 absolute top-0 right-0 h-22 w-22 border-t border-r"
+              className="border-gold/55 absolute top-0 right-0 h-16 w-16 border-t border-r sm:h-20 sm:w-20"
             />
             <div
               aria-hidden="true"
-              className="border-gold/50 absolute bottom-0 left-0 h-22 w-22 border-b border-l"
+              className="border-gold/55 absolute bottom-0 left-0 h-16 w-16 border-b border-l sm:h-20 sm:w-20"
             />
-            <div className="border-gold/25 bg-navy-soft relative aspect-[4/5] border">
-              <div
-                aria-hidden="true"
-                className="border-ivory/8 absolute inset-4 border sm:inset-6"
+            <div className="border-gold/35 bg-navy-soft border p-1">
+              <Image
+                src={profile.portraits.hero.src}
+                alt={profile.portraits.hero.alt}
+                width={profile.portraits.hero.width}
+                height={profile.portraits.hero.height}
+                sizes="(max-width: 639px) 252px, (max-width: 1023px) 320px, (max-width: 1312px) 35vw, 384px"
+                preload
+                className="block h-auto w-full"
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-                <span
-                  aria-hidden="true"
-                  className="font-editorial text-gold/35 text-[clamp(5rem,13vw,9rem)] leading-none tracking-[-0.12em]"
-                >
-                  PP
-                </span>
-                <span className="border-gold/45 text-ivory/70 mt-6 border-t pt-4 text-[0.6rem] font-semibold tracking-[0.2em] uppercase">
-                  Portrait pending
-                </span>
-              </div>
             </div>
-          </div>
+          </figure>
         </Reveal>
       </div>
       <div className="border-gold/15 text-ivory/50 border-t">

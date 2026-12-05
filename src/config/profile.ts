@@ -1,4 +1,9 @@
 export type ProfessionalProfile = {
+  portraits: {
+    hero: { src: string; width: number; height: number; alt: string };
+    profile: { src: string; width: number; height: number; alt: string };
+    professional: { src: string; width: number; height: number; alt: string };
+  };
   identity: {
     name: string;
     designation: string;
@@ -21,6 +26,26 @@ export type ProfessionalProfile = {
 };
 
 export const profile = {
+  portraits: {
+    hero: {
+      src: "/images/hero-portrait.webp",
+      width: 1086,
+      height: 1448,
+      alt: "Parichay Patra seated in advocate attire in front of bookshelves",
+    },
+    profile: {
+      src: "/images/profile-portrait.webp",
+      width: 1086,
+      height: 1448,
+      alt: "Studio portrait of Parichay Patra in advocate attire",
+    },
+    professional: {
+      src: "/images/professional-portrait.webp",
+      width: 1086,
+      height: 1448,
+      alt: "Parichay Patra standing in black advocate attire in front of bookshelves",
+    },
+  },
   identity: {
     name: "Parichay Patra",
     designation: "Advocate",

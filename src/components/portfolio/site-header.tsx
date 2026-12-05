@@ -19,20 +19,65 @@ export function SiteHeader() {
   const [active, setActive] = useState<string>("#home");
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(`#${visible.target.id}`);
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
-    );
-    navigation.forEach(({ href }) => {
-      const section = document.querySelector(href);
-      if (section) observer.observe(section);
-    });
-    return () => observer.disconnect();
+    function updateActive() {
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        setActive("#contact");
+        return;
+      }
+
+      const headerHeight =
+        document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+      const contactSection = document.getElementById("contact");
+      if (
+        contactSection &&
+        contactSection.getBoundingClientRect().bottom <= headerHeight
+      ) {
+        setActive("#contact");
+        return;
+      }
+
+      let current = "#home";
+      let mostVisible = 0;
+
+      for (const { href } of navigation) {
+        const section = document.getElementById(href.slice(1));
+        if (!section) continue;
+
+        const bounds = section.getBoundingClientRect();
+        const visibleHeight = Math.max(
+          0,
+          Math.min(bounds.bottom, window.innerHeight) -
+            Math.max(bounds.top, headerHeight),
+        );
+        if (visibleHeight > mostVisible) {
+          mostVisible = visibleHeight;
+          current = href;
+        }
+      }
+
+      setActive(current);
+    }
+
+    let animationFrame = 0;
+    function scheduleUpdate() {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        updateActive();
+      });
+    }
+
+    updateActive();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
   }, []);
 
   return (

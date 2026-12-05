@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "@/components/portfolio/reveal";
 import { profile } from "@/config/profile";
 
@@ -28,30 +29,25 @@ export function AboutSection() {
             {profile.identity.designation} · {profile.identity.location}
           </p>
 
-          <div className="border-gold/55 bg-navy text-ivory relative mt-9 flex min-h-36 max-w-[28rem] items-end justify-between gap-5 overflow-hidden border p-6 sm:mt-12 sm:min-h-44 sm:p-8">
-            <span
-              aria-hidden="true"
-              className="font-editorial text-gold/65 absolute -top-8 right-4 text-[clamp(8rem,17vw,12rem)] leading-none tracking-[-0.16em] sm:right-7"
-            >
-              PP
-            </span>
-            <span
-              aria-hidden="true"
-              className="border-gold/35 absolute top-5 bottom-5 left-5 border-l sm:top-7 sm:bottom-7 sm:left-7"
-            />
-            <div className="relative z-10 pl-4 sm:pl-5">
-              <span className="text-gold block text-[0.62rem] font-semibold tracking-[0.18em] uppercase">
-                Professional identity
-              </span>
-              <span className="font-editorial mt-2 block text-xl sm:text-2xl">
-                {profile.identity.name}
+          <figure className="mt-9 max-w-[19rem] sm:mt-12 sm:max-w-[22rem]">
+            <div className="border-gold/55 border p-1.5">
+              <Image
+                src={profile.portraits.profile.src}
+                alt={profile.portraits.profile.alt}
+                width={profile.portraits.profile.width}
+                height={profile.portraits.profile.height}
+                sizes="(max-width: 639px) min(304px, calc(100vw - 40px)), 352px"
+                loading="lazy"
+                className="block h-auto w-full"
+              />
+            </div>
+            <div className="mt-4 flex items-center gap-4" aria-hidden="true">
+              <span className="bg-gold h-px w-12" />
+              <span className="text-gold text-[0.62rem] tracking-[0.18em] uppercase">
+                Professional profile
               </span>
             </div>
-            <span
-              aria-hidden="true"
-              className="bg-gold relative z-10 mb-1 h-px w-8 shrink-0 sm:w-12"
-            />
-          </div>
+          </figure>
         </Reveal>
 
         <Reveal delay={0.06} className="min-w-0 lg:pt-2">
